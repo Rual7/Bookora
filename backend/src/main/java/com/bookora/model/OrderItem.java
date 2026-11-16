@@ -59,6 +59,11 @@ public class OrderItem {
 		return id;
 	}
 
+	/** False once the book or this format was hidden from the shop after the order was placed. */
+	public boolean isOnSale() {
+		return product.isActive() && product.getBook().isActive();
+	}
+
 	public CustomerOrder getOrder() {
 		return order;
 	}

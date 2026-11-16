@@ -64,6 +64,11 @@ public class PaymentServiceImpl implements PaymentService {
 		if (order.getStatus() != OrderStatus.PENDING_PAYMENT) {
 			throw new ConflictException("This order does not need a payment");
 		}
+		// A book hidden after the order was placed can no longer be paid for; the stale-order sweeper cancels the order later.
+		order.getItems().stream().filter(item -> !item.isOnSale()).findFirst().ifPresent(item -> {
+			throw new ConflictException("\"" + item.getProductTitle() + "\" is no longer available, so this order cannot be paid. "
+					+ "Please place a new order.");
+		});
 
 		Optional<String> openUrl = payments.findFirstByOrderIdAndStatusOrderByIdDesc(order.getId(), PaymentStatus.PENDING)
 				.filter(payment -> payment.getExpiresAt().isAfter(Instant.now()))

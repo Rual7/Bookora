@@ -50,13 +50,13 @@ public class CartServiceImpl implements CartService {
 
 	@Override
 	public CartDto getCart(String email) {
-		return toDto(linesOf(cartOf(lockUser(email))));
+		return toDto(linesOf(currentCart(lockUser(email))));
 	}
 
 	@Override
 	public CartDto addItem(String email, Long productId, int quantity) {
 		AppUser user = lockUser(email);
-		Cart cart = cartOf(user);
+		Cart cart = currentCart(user);
 		Product product = findBuyableProduct(productId);
 		CartItem existing = cart.findItem(productId);
 
@@ -76,7 +76,7 @@ public class CartServiceImpl implements CartService {
 	@Override
 	public CartDto setQuantity(String email, Long productId, int quantity) {
 		AppUser user = lockUser(email);
-		Cart cart = cartOf(user);
+		Cart cart = currentCart(user);
 		CartItem item = cart.findItem(productId);
 		if (item == null) {
 			throw new ResourceNotFoundException("This product is not in your cart");
@@ -90,7 +90,7 @@ public class CartServiceImpl implements CartService {
 	@Override
 	public CartDto removeItem(String email, Long productId) {
 		AppUser user = lockUser(email);
-		Cart cart = cartOf(user);
+		Cart cart = currentCart(user);
 		cart.removeItem(productId);
 		log.info("Cart item removed: userId={}, productId={}", user.getId(), productId);
 		return toDto(linesOf(cart));
@@ -124,6 +124,19 @@ public class CartServiceImpl implements CartService {
 
 	private Cart cartOf(AppUser user) {
 		return carts.findByUserId(user.getId()).orElseGet(() -> carts.save(new Cart(user)));
+	}
+
+	/** The saved cart without what was hidden from the shop since it was added, like a visitor's cart (see preview). */
+	private Cart currentCart(AppUser user) {
+		Cart cart = cartOf(user);
+		cart.getItems().removeIf(item -> {
+			boolean hidden = !isBuyable(item.getProduct());
+			if (hidden) {
+				log.info("Hidden item removed from cart: userId={}, productId={}", user.getId(), item.getProduct().getId());
+			}
+			return hidden;
+		});
+		return cart;
 	}
 
 	private Product findBuyableProduct(Long productId) {

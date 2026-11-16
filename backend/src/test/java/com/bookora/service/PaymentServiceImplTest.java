@@ -9,6 +9,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.Optional;
 
@@ -23,10 +24,13 @@ import com.bookora.exception.ConflictException;
 import com.bookora.exception.ResourceNotFoundException;
 import com.bookora.exception.ServiceUnavailableException;
 import com.bookora.model.AppUser;
+import com.bookora.model.Book;
 import com.bookora.model.CustomerOrder;
 import com.bookora.model.OrderStatus;
 import com.bookora.model.Payment;
 import com.bookora.model.PaymentStatus;
+import com.bookora.model.Product;
+import com.bookora.model.ProductFormat;
 import com.bookora.repository.OrderRepository;
 import com.bookora.repository.PaymentRepository;
 import com.bookora.repository.ProcessedWebhookEventRepository;
@@ -94,6 +98,23 @@ class PaymentServiceImplTest {
 		order.markPaid();
 
 		assertThatThrownBy(() -> service.startPayment(EMAIL, NUMBER)).isInstanceOf(ConflictException.class);
+		verify(gateway, never()).createSession(any(), any());
+	}
+
+	@Test
+	void anOrderWithABookHiddenAfterwardsCannotBePaid() {
+		Product product = mock(Product.class);
+		Book book = mock(Book.class);
+		when(book.getTitle()).thenReturn("Dracula");
+		when(product.getBook()).thenReturn(book);
+		when(product.getFormat()).thenReturn(ProductFormat.PAPERBACK);
+		when(product.getPrice()).thenReturn(new BigDecimal("9.90"));
+		when(product.isActive()).thenReturn(false);
+		order.addItem(product, 1);
+
+		assertThatThrownBy(() -> service.startPayment(EMAIL, NUMBER))
+				.isInstanceOf(ConflictException.class)
+				.hasMessageContaining("Dracula");
 		verify(gateway, never()).createSession(any(), any());
 	}
 

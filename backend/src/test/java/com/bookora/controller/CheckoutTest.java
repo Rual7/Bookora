@@ -155,6 +155,37 @@ class CheckoutTest {
 	}
 
 	@Test
+	void aBookHiddenWhileInTheCartLeavesTheCartAndCannotBeOrdered() throws Exception {
+		addToCart(session, paperback, 1);
+		hide(paperback);
+
+		mvc.perform(get("/api/cart").session(session)).andExpect(jsonPath("$.itemCount").value(0));
+		mvc.perform(post("/api/checkout").with(csrf()).session(session).contentType(MediaType.APPLICATION_JSON)
+				.content("{}"))
+				.andExpect(status().isBadRequest());
+	}
+
+	@Test
+	void aHiddenBookLeavesTheCartButTheOtherBooksStay() throws Exception {
+		Product ofAnotherBook = products.findAll().stream()
+				.filter(p -> p.getFormat() == ProductFormat.EPUB && !p.getBook().getId().equals(paperback.getBook().getId()))
+				.findFirst().orElseThrow();
+		addToCart(session, ofAnotherBook, 1);
+		addToCart(session, paperback, 1);
+		hide(paperback);
+
+		mvc.perform(get("/api/cart").session(session))
+				.andExpect(jsonPath("$.items.length()").value(1))
+				.andExpect(jsonPath("$.items[0].productId").value(ofAnotherBook.getId()));
+	}
+
+	private void hide(Product product) {
+		var book = product.getBook();
+		book.update(book.getTitle(), book.getDescription(), book.getPublisher(), book.getPublishedOn(),
+				book.getLanguageCode(), book.getPageCount(), book.isFeatured(), false);
+	}
+
+	@Test
 	void emptyCartCannotBeOrdered() throws Exception {
 		mvc.perform(post("/api/checkout").with(csrf()).session(session).contentType(MediaType.APPLICATION_JSON)
 				.content("{}"))
