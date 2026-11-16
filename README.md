@@ -2,7 +2,7 @@
 
 An online bookstore for **printed books** and **e-books**, built as a single-page application: a **Java Spring Boot** REST backend, a **PostgreSQL** database and a **React** frontend.
 
-> **Status:** feature complete and tested; online deployment is the last step.
+> **Status:** feature complete and tested. It runs locally with Docker (Apache + Spring Boot + PostgreSQL); it is not hosted online.
 
 ## Contents
 
@@ -140,7 +140,7 @@ Main design choices:
 - **GitHub Actions** builds and tests the project on every push and pull request
 - **Logging** of user actions and security events to a rotating log file
 - **SEO**: page titles and descriptions, `robots.txt`, image alt text, Lighthouse SEO score of 90 or more
-- **Hosting**: deployed on Render with Docker and PostgreSQL, set up by [`render.yaml`](render.yaml); steps in [`docs/deploy-render.md`](docs/deploy-render.md)
+- **Hosting**: the whole stack runs from Docker Compose (`docker compose --profile full up -d --build`). It is not deployed online; a Render blueprint ([`render.yaml`](render.yaml), steps in [`docs/deploy-render.md`](docs/deploy-render.md)) is prepared for that
 
 ## Project structure
 

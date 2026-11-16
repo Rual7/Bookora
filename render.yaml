@@ -1,9 +1,10 @@
 # Render Blueprint: PostgreSQL + Spring Boot backend + Apache (React build) from this repository.
 # How to use it: docs/deploy-render.md
 #
-# Plans are "free" so the demo costs nothing. Free means: services sleep after 15 minutes without visits (the first
-# visit then takes about a minute), the free database is deleted after 30 days, and uploaded files (covers, e-books) are
-# lost when the backend restarts. Change `plan` and add the disk below to keep them.
+# The backend needs a paid plan ("starter"): Apache reaches it over Render's private network, and a free web service
+# cannot receive private traffic (the site then answers "DNS lookup failure" for every /api call).
+# The database and the Apache service can stay free. Free means: the service sleeps after 15 minutes without visits and
+# the free database is deleted after 30 days. Add the disk below to keep uploaded covers and e-books between restarts.
 
 databases:
   - name: bookora-db
@@ -16,9 +17,9 @@ services:
     runtime: docker
     dockerfilePath: ./docker/backend.Dockerfile
     dockerContext: .
-    plan: free
+    plan: starter
     healthCheckPath: /api/categories
-    # Paid plans only: keeps uploaded covers and e-books between restarts.
+    # Keeps uploaded covers and e-books between restarts.
     # disk:
     #   name: bookora-files
     #   mountPath: /app/storage

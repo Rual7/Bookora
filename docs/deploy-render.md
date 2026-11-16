@@ -58,17 +58,21 @@ deploy** on `bookora-web`.
 - The migrations also create the **demo customers** (`@example.com`, with the password from the README). They are fine
   for a demonstration; remove them before real customers use the shop.
 
-## What the free plans mean
+## Plans and their limits
 
-`render.yaml` uses `plan: free` everywhere so the demo costs nothing. The limits:
+**The backend needs a paid plan (`starter` in `render.yaml`).** Apache reaches it over Render's private network, and
+Render does not deliver private traffic to a free web service: tried on 2026-11-04 with everything on free plans, the
+site loaded but every `/api` call answered "Proxy Error - DNS lookup failure for: bookora-backend". The database and
+`bookora-web` can stay on free plans:
 
-- **Sleeping:** a service with no visits for 15 minutes goes to sleep. The next visit waits about a minute while it
-  starts. A Stripe webhook that arrives while the backend sleeps fails once and is retried by Stripe.
+- **Sleeping:** a free service with no visits for 15 minutes goes to sleep; the next visit waits about a minute.
 - **Database:** a free PostgreSQL database is deleted after 30 days. Upgrade it (or export the data) before that.
-- **Files:** uploaded covers and e-books live on the backend's disk, which is erased at every restart on the free plan.
-  The demo e-books come back by themselves (the backend attaches them at start). Uploaded covers do not. A paid plan
-  with a disk keeps them: uncomment the `disk` block in `render.yaml`.
-- **Memory:** 512 MB. `JAVA_TOOL_OPTIONS` in `render.yaml` keeps the Java heap small enough.
+- **Files:** uploaded covers and e-books live on the backend's disk, which is erased at every restart unless the `disk`
+  block in `render.yaml` is uncommented. The demo e-books come back by themselves (the backend attaches them at start).
+- **Memory:** `JAVA_TOOL_OPTIONS` in `render.yaml` keeps the Java heap small enough for a 512 MB instance.
+
+This guide was followed up to a running database, backend and web service; the deployment was then stopped, so the
+steps after "Set the real address" were not exercised on Render.
 
 ## How the pieces are tied together
 
