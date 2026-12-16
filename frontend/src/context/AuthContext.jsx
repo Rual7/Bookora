@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { api } from '../api/client.js'
+import { api, SIGNED_OUT_EVENT } from '../api/client.js'
 import { captchaHeaders } from '../utils/captcha.js'
 
 const AuthContext = createContext(null)
@@ -13,6 +13,13 @@ export function AuthProvider({ children }) {
       .get('/api/auth/me')
       .then(setUser)
       .catch(() => setUser(null))
+  }, [])
+
+  useEffect(() => {
+    // Only a signed-in user changes; while the session is still being checked there is nothing to forget.
+    const forget = () => setUser((current) => (current ? null : current))
+    window.addEventListener(SIGNED_OUT_EVENT, forget)
+    return () => window.removeEventListener(SIGNED_OUT_EVENT, forget)
   }, [])
 
   async function login(email, password, captchaToken) {

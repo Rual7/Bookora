@@ -122,7 +122,7 @@ public class EbookServiceImpl implements EbookService {
 				.map(f -> f.getProduct().getId())
 				.collect(Collectors.toSet());
 		return items.stream()
-				.map(i -> new LibraryItemDto(i.getId(), i.getProductTitle(), i.getProduct().getBook().getSlug(),
+				.map(i -> new LibraryItemDto(i.getId(), i.getProduct().getBook().getId(), i.getProductTitle(), i.getProduct().getBook().getSlug(),
 						i.getProduct().getBook().getCoverImagePath(),
 						i.getProduct().getBook().getAuthorNames(),
 						i.getProductFormat(), i.getOrder().getPaidAt(),

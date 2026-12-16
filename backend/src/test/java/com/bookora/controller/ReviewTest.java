@@ -91,6 +91,8 @@ class ReviewTest extends ApiTestBase {
 
 		review(reader, slug, REVIEW, 201);
 		review(reader, slug, REVIEW, 409);
+		mvc.perform(get("/api/books/" + slug + "/reviews/mine").session(reader)).andExpect(jsonPath("$.reviewed").value(true));
+		mvc.perform(get("/api/books/" + slug + "/reviews/mine")).andExpect(jsonPath("$.reviewed").value(false));
 
 		mvc.perform(get("/api/books/" + slug)).andExpect(jsonPath("$.reviews.length()").value(0));
 		moderate(admin, pendingReviewIdOf(admin, slug), "APPROVED");

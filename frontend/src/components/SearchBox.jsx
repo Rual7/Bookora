@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import Cover from './Cover.jsx'
+import WishlistButton from './WishlistButton.jsx'
 import { t } from '../i18n/t.js'
 import { formatPrice } from '../utils/format.js'
 import { useFetch } from '../hooks/useFetch.js'
@@ -85,7 +86,7 @@ export default function SearchBox({ active, onActivate, onDeactivate }) {
               <>
                 <ul className="search-results">
                   {data.content.map((book) => (
-                    <li key={book.id}>
+                    <li key={book.id} className="search-item">
                       <Link to={`/books/${book.slug}`} className="search-result" onClick={onDeactivate}>
                         <span className="search-cover"><Cover book={book} /></span>
                         <span>
@@ -94,6 +95,7 @@ export default function SearchBox({ active, onActivate, onDeactivate }) {
                         </span>
                         {book.price != null && <span className="search-price">{formatPrice(book.price)}</span>}
                       </Link>
+                      <WishlistButton book={book} className="icon-btn wish-icon" />
                     </li>
                   ))}
                 </ul>

@@ -31,6 +31,15 @@ public class ReviewServiceImpl implements ReviewService {
 	}
 
 	@Override
+	@Transactional(readOnly = true)
+	public boolean hasReviewed(String email, String bookSlug) {
+		AppUser user = users.requireByEmail(email);
+		return books.findBySlugAndActiveTrue(bookSlug)
+				.map(book -> reviews.existsByUserIdAndBookId(user.getId(), book.getId()))
+				.orElse(false);
+	}
+
+	@Override
 	@Transactional
 	public void submit(String email, String bookSlug, ReviewRequest request) {
 		AppUser user = users.requireByEmail(email);

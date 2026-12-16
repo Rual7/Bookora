@@ -4,6 +4,7 @@ import { BookOpen, Download, Eye } from 'lucide-react'
 import AccountNav from '../components/AccountNav.jsx'
 import Cover from '../components/Cover.jsx'
 import EmptyState from '../components/EmptyState.jsx'
+import WishlistButton from '../components/WishlistButton.jsx'
 import { downloadFile } from '../api/client.js'
 import { t } from '../i18n/t.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
@@ -49,6 +50,7 @@ export default function LibraryPage() {
             <div className="library-info">
               <Link to={`/books/${item.bookSlug}`} className="library-title">{item.title}</Link>
               <p className="muted">{item.authors.join(', ')}</p>
+              <WishlistButton book={{ id: item.bookId, title: item.title }} className="icon-btn wish-icon" />
               <p className="muted">
                 {t(`format.${item.format}`)} &middot; {t('library.bought')} <time dateTime={item.purchasedAt}>{formatDate(item.purchasedAt)}</time>
               </p>

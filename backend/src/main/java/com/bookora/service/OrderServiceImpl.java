@@ -1,5 +1,6 @@
 package com.bookora.service;
 
+import java.math.BigDecimal;
 import java.time.Year;
 import java.util.List;
 import java.util.Map;
@@ -50,7 +51,7 @@ public class OrderServiceImpl implements OrderService {
 	}
 
 	@Override
-	public OrderDto checkout(String email, Long addressId) {
+	public OrderDto checkout(String email, Long addressId, BigDecimal expectedTotal) {
 		// Locking the user makes a double click on "Place order" wait, then find an empty cart.
 		AppUser user = users.requireAndLockByEmail(email);
 		Cart cart = carts.findByUserId(user.getId()).orElse(null);
@@ -77,6 +78,10 @@ public class OrderServiceImpl implements OrderService {
 			order.addItem(product, item.getQuantity());
 		}
 		order.setShippingCost(Shipping.cost(order.getSubtotal(), needsShipping));
+		// Throwing rolls the transaction back, so the stock taken above is returned.
+		if (expectedTotal != null && order.getTotal().compareTo(expectedTotal) != 0) {
+			throw new ConflictException("Prices have changed. Check the new total and place the order again.");
+		}
 		orders.save(order);
 		cart.getItems().clear();
 

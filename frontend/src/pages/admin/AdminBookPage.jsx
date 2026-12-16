@@ -231,7 +231,7 @@ function FormatRow({ format, product, errors = {}, onChange }) {
       </label>
       {product.sell && (
         <div className="format-row-fields">
-          <FormField label={t('admin.price')} type="number" step="0.01" min="0" value={product.price}
+          <FormField label={t('admin.price')} type="number" step="0.01" min="0.50" value={product.price}
             error={errors.price} onChange={(event) => onChange('price', event.target.value)} />
           {!isDigital(format) && (
             <FormField label={t('admin.stock')} type="number" min="0" value={product.stockQuantity}

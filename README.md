@@ -40,6 +40,8 @@ A **book** is one catalog entry with its title, description, authors, categories
 - Rate and review books (moderated, with a "Verified purchase" mark)
 - Contact form
 - Light and dark theme, responsive layout, keyboard and screen-reader friendly
+- Own pages for errors (401, 403, 404, 429, 500, 503); Apache serves matching ones when the application cannot
+- A changed price applies to carts and new orders at once; placed orders keep the price they were made with
 
 **Administrator**
 

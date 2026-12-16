@@ -86,7 +86,7 @@ class OrderServiceImplTest {
 
 	@Test
 	void emptyCartIsRejected() {
-		assertThatThrownBy(() -> service.checkout(EMAIL, null)).isInstanceOf(BadRequestException.class);
+		assertThatThrownBy(() -> service.checkout(EMAIL, null, null)).isInstanceOf(BadRequestException.class);
 		verify(orders, never()).save(any());
 	}
 
@@ -95,7 +95,7 @@ class OrderServiceImplTest {
 		Product printed = product(5L, ProductFormat.PAPERBACK, "40.00", 1);
 		cart.addItem(printed, 2);
 
-		assertThatThrownBy(() -> service.checkout(EMAIL, 1L)).isInstanceOf(ConflictException.class);
+		assertThatThrownBy(() -> service.checkout(EMAIL, 1L, null)).isInstanceOf(ConflictException.class);
 		verify(printed, never()).reduceStock(any(Integer.class));
 		verify(orders, never()).save(any());
 	}
@@ -105,7 +105,7 @@ class OrderServiceImplTest {
 		Product printed = product(5L, ProductFormat.PAPERBACK, "40.00", 5);
 		cart.addItem(printed, 1);
 
-		assertThatThrownBy(() -> service.checkout(EMAIL, null)).isInstanceOf(BadRequestException.class);
+		assertThatThrownBy(() -> service.checkout(EMAIL, null, null)).isInstanceOf(BadRequestException.class);
 		verify(orders, never()).save(any());
 	}
 
@@ -115,7 +115,7 @@ class OrderServiceImplTest {
 		cart.addItem(printed, 1);
 		when(addresses.findByIdAndUserId(9L, 1L)).thenReturn(Optional.empty());
 
-		assertThatThrownBy(() -> service.checkout(EMAIL, 9L))
+		assertThatThrownBy(() -> service.checkout(EMAIL, 9L, null))
 				.isInstanceOf(com.bookora.exception.ResourceNotFoundException.class);
 	}
 
@@ -124,7 +124,7 @@ class OrderServiceImplTest {
 		Product ebook = product(7L, ProductFormat.EPUB, "19.50", 0);
 		cart.addItem(ebook, 1);
 
-		OrderDto order = service.checkout(EMAIL, null);
+		OrderDto order = service.checkout(EMAIL, null, null);
 
 		assertThat(order.shippingAddress()).isNull();
 		assertThat(order.total()).isEqualByComparingTo("19.50");
@@ -138,7 +138,7 @@ class OrderServiceImplTest {
 		cart.addItem(printed, 2);
 		when(addresses.findByIdAndUserId(3L, 1L)).thenReturn(Optional.of(new Address(user)));
 
-		OrderDto order = service.checkout(EMAIL, 3L);
+		OrderDto order = service.checkout(EMAIL, 3L, null);
 
 		assertThat(order.shippingCost()).isEqualByComparingTo("0");
 		assertThat(order.total()).isEqualByComparingTo("41.00");
@@ -150,7 +150,7 @@ class OrderServiceImplTest {
 		cart.addItem(printed, 2);
 		when(addresses.findByIdAndUserId(3L, 1L)).thenReturn(Optional.of(new Address(user)));
 
-		assertThat(service.checkout(EMAIL, 3L).shippingCost()).isEqualByComparingTo("2.50");
+		assertThat(service.checkout(EMAIL, 3L, null).shippingCost()).isEqualByComparingTo("2.50");
 	}
 
 	@Test
@@ -162,7 +162,7 @@ class OrderServiceImplTest {
 		when(addresses.findByIdAndUserId(3L, 1L)).thenReturn(Optional.of(address));
 		when(orders.nextOrderSequence()).thenReturn(1234L);
 
-		OrderDto order = service.checkout(EMAIL, 3L);
+		OrderDto order = service.checkout(EMAIL, 3L, null);
 
 		assertThat(order.orderNumber()).endsWith("-001234");
 		assertThat(order.shippingCost()).isEqualByComparingTo("2.50");

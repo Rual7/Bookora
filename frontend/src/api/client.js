@@ -17,6 +17,13 @@ export function formErrors(problem) {
   return { fields, message: Object.keys(fields).length > 0 ? '' : problem.message }
 }
 
+/** Sent when the server no longer knows the session (expired, server restarted, account turned off). */
+export const SIGNED_OUT_EVENT = 'bookora:signed-out'
+
+function noticeSignedOut(path, status) {
+  if (status === 401 && !path.startsWith('/api/auth/')) window.dispatchEvent(new Event(SIGNED_OUT_EVENT))
+}
+
 function readCookie(name) {
   const match = document.cookie.split('; ').find((row) => row.startsWith(`${name}=`))
   return match ? decodeURIComponent(match.split('=')[1]) : null
@@ -54,6 +61,7 @@ async function request(path, options = {}) {
     body: options.body === undefined || isUpload ? options.body : JSON.stringify(options.body),
   })
   if (!response.ok) {
+    noticeSignedOut(path, response.status)
     const problem = await response.json().catch(() => null)
     throw new ApiError(response.status, problem?.detail ?? response.statusText, problem?.errors)
   }
@@ -65,6 +73,7 @@ async function request(path, options = {}) {
 export async function downloadFile(path) {
   const response = await fetch(path, { credentials: 'same-origin' })
   if (!response.ok) {
+    noticeSignedOut(path, response.status)
     const problem = await response.json().catch(() => null)
     throw new ApiError(response.status, problem?.detail ?? response.statusText)
   }

@@ -147,6 +147,22 @@ class AdminManagementTest extends ApiTestBase {
 	}
 
 	@Test
+	void turningAnAccountOffEndsItsOpenSession() throws Exception {
+		MockHttpSession admin = adminSession();
+		MockHttpSession customer = registerAndLogin("Gone");
+		String me = mvc.perform(get("/api/auth/me").session(customer)).andReturn().getResponse().getContentAsString();
+		Number id = com.jayway.jsonpath.JsonPath.read(me, "$.id");
+
+		mvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+				.put("/api/admin/customers/" + id + "/enabled")
+				.with(org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf())
+				.session(admin).contentType(org.springframework.http.MediaType.APPLICATION_JSON).content("{\"enabled\":false}"))
+				.andExpect(status().isOk());
+
+		mvc.perform(get("/api/orders").session(customer)).andExpect(status().isUnauthorized());
+	}
+
+	@Test
 	void customerListShowsOrderCounts() throws Exception {
 		MockHttpSession admin = adminSession();
 		MockHttpSession customer = registerAndLogin("Ana");

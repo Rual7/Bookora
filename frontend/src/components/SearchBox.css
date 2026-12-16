@@ -82,6 +82,17 @@
   border-radius: var(--radius-md);
 }
 
+.search-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.search-item .search-result {
+  flex: 1;
+  min-width: 0;
+}
+
 .search-result:hover {
   background: var(--surface-2);
 }

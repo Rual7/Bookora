@@ -26,6 +26,8 @@ public interface UserRepository extends JpaRepository<AppUser, Long> {
 
 	boolean existsByRole(Role role);
 
+	boolean existsByEmailIgnoreCaseAndEnabledTrue(String email);
+
 	/** The signed-in user; services receive the email from the session, so a missing account is a 404. */
 	default AppUser requireByEmail(String email) {
 		return findByEmailIgnoreCase(email).orElseThrow(() -> new ResourceNotFoundException("User not found"));

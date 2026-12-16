@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Trash2 } from 'lucide-react'
 import Cover from '../components/Cover.jsx'
 import EmptyCart from '../components/EmptyCart.jsx'
+import WishlistButton from '../components/WishlistButton.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useCart } from '../context/CartContext.jsx'
 import { t } from '../i18n/t.js'
@@ -14,8 +15,12 @@ export default function CartPage() {
   usePageMeta({ title: t('meta.cart'), noindex: true })
 
   const { user } = useAuth()
-  const { cart, changeQuantity, removeItem } = useCart()
+  const { cart, loaded, refreshCart, changeQuantity, removeItem } = useCart()
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    refreshCart().catch(() => {})
+  }, [refreshCart])
 
   // Runs a cart change and shows the server's message if it is refused.
   async function run(action) {
@@ -27,6 +32,7 @@ export default function CartPage() {
     }
   }
 
+  if (!loaded) return <p className="container page muted">{t('common.loading')}</p>
   if (cart.items.length === 0) {
     return <EmptyCart title={t('cart.title')} />
   }
@@ -61,6 +67,7 @@ export default function CartPage() {
                       </select>
                     </label>
                   )}
+                  <WishlistButton book={{ id: item.bookId, title: item.title }} className="icon-btn wish-icon" />
                   <button type="button" className="link-btn" onClick={() => run(() => removeItem(item.productId))}>
                     <Trash2 size={16} strokeWidth={1.5} aria-hidden="true" /> {t('cart.remove')}
                   </button>

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useState } from 'react'
 import { api } from '../api/client.js'
 import { useAuth } from './AuthContext.jsx'
 
@@ -23,6 +23,27 @@ function saveGuestItems(items) {
   }
 }
 
+// Asks the server for current prices and keeps only what can really be bought.
+async function priceGuestItems(items) {
+  if (items.length === 0) return EMPTY_CART
+  const priced = await api.post('/api/cart/preview', { items })
+  saveGuestItems(priced.items.map(({ productId, quantity }) => ({ productId, quantity })))
+  return priced
+}
+
+async function moveGuestItemsToAccount() {
+  // Emptied first, so a second run of this effect (React StrictMode, a second tab) cannot add the items twice.
+  const items = readGuestItems()
+  saveGuestItems([])
+  for (const item of items) {
+    try {
+      await api.post('/api/cart/items', item)
+    } catch {
+      // Skip what can no longer be bought (out of stock, removed).
+    }
+  }
+}
+
 /**
  * Signed-in customers have their cart on the server. Visitors keep only product ids and quantities
  * in the browser; the server prices them (/api/cart/preview), and they are moved into the
@@ -31,36 +52,16 @@ function saveGuestItems(items) {
 export function CartProvider({ children }) {
   const { user } = useAuth()
   const [cart, setCart] = useState(EMPTY_CART)
+  // False until the first answer, so a page does not claim the cart is empty while it is still loading.
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     if (user === undefined) return
-    if (user) {
-      moveGuestItemsToAccount().then(() => api.get('/api/cart')).then(setCart).catch(() => setCart(EMPTY_CART))
-    } else {
-      priceGuestItems(readGuestItems()).then(setCart).catch(() => setCart(EMPTY_CART))
-    }
+    const load = user
+      ? moveGuestItemsToAccount().then(() => api.get('/api/cart'))
+      : priceGuestItems(readGuestItems())
+    load.then(setCart).catch(() => setCart(EMPTY_CART)).finally(() => setLoaded(true))
   }, [user])
-
-  async function moveGuestItemsToAccount() {
-    // Emptied first, so a second run of this effect (React StrictMode, a second tab) cannot add the items twice.
-    const items = readGuestItems()
-    saveGuestItems([])
-    for (const item of items) {
-      try {
-        await api.post('/api/cart/items', item)
-      } catch {
-        // Skip what can no longer be bought (out of stock, removed).
-      }
-    }
-  }
-
-  // Asks the server for current prices and keeps only what can really be bought.
-  async function priceGuestItems(items) {
-    if (items.length === 0) return EMPTY_CART
-    const priced = await api.post('/api/cart/preview', { items })
-    saveGuestItems(priced.items.map(({ productId, quantity }) => ({ productId, quantity })))
-    return priced
-  }
 
   async function addItem(productId, quantity = 1) {
     if (user) {
@@ -87,13 +88,15 @@ export function CartProvider({ children }) {
     }
   }
 
-  // The server empties the cart when an order is placed; this loads that state.
-  async function reloadCart() {
-    setCart(await api.get('/api/cart'))
-  }
+  // Prices and availability can change while the page is open (an administrator edits a book), and the server empties
+  // the cart when an order is placed. This loads the cart as it is now.
+  const refreshCart = useCallback(async () => {
+    if (user === undefined) return
+    setCart(user ? await api.get('/api/cart') : await priceGuestItems(readGuestItems()))
+  }, [user])
 
   return (
-    <CartContext value={{ cart, itemCount: cart.itemCount, addItem, changeQuantity, removeItem, reloadCart }}>
+    <CartContext value={{ cart, itemCount: cart.itemCount, addItem, changeQuantity, removeItem, loaded, refreshCart }}>
       {children}
     </CartContext>
   )

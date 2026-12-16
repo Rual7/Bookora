@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import AddressForm from '../components/AddressForm.jsx'
 import AddressText from '../components/AddressText.jsx'
@@ -16,13 +16,18 @@ export default function CheckoutPage() {
   usePageMeta({ title: t('meta.checkout'), noindex: true })
 
   const navigate = useNavigate()
-  const { cart, reloadCart } = useCart()
+  const { cart, loaded, refreshCart } = useCart()
   const { addresses, error: loadError, save } = useAddresses()
   const [pickedId, setPickedId] = useState(null)
   const [adding, setAdding] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
+  useEffect(() => {
+    refreshCart().catch(() => {})
+  }, [refreshCart])
+
+  if (!loaded) return <p className="container page muted">{t('common.loading')}</p>
   if (cart.items.length === 0) {
     return <EmptyCart title={t('checkout.title')} />
   }
@@ -50,14 +55,17 @@ export default function CheckoutPage() {
     setBusy(true)
     setError('')
     try {
-      const order = await api.post('/api/checkout', { addressId: needsShipping ? selectedId : null })
-      await reloadCart()
+      const order = await api.post('/api/checkout', {
+        addressId: needsShipping ? selectedId : null,
+        expectedTotal: cart.total,
+      })
+      await refreshCart()
       await openPayment(order.orderNumber)
     } catch (problem) {
       setError(problem.message)
       setBusy(false)
-      // The stock may have changed, so show the cart as the server sees it now.
-      reloadCart().catch(() => {})
+      // Prices or stock may have changed, so show the cart as the server sees it now.
+      refreshCart().catch(() => {})
     }
   }
 

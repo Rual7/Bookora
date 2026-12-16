@@ -4,6 +4,7 @@ import FormField from './FormField.jsx'
 import StarInput from './StarInput.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { api, formErrors } from '../api/client.js'
+import { useFetch } from '../hooks/useFetch.js'
 import { t } from '../i18n/t.js'
 import './ReviewForm.css'
 
@@ -15,6 +16,7 @@ export default function ReviewForm({ slug }) {
   const [fieldErrors, setFieldErrors] = useState({})
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
+  const { data: own } = useFetch(user ? `/api/books/${encodeURIComponent(slug)}/reviews/mine` : null)
 
   if (user === undefined) return null
   if (user === null) {
@@ -25,6 +27,7 @@ export default function ReviewForm({ slug }) {
     )
   }
   if (sent) return <p className="form-ok" role="status">{t('review.thanks')}</p>
+  if (own?.reviewed) return <p className="muted">{t('review.already')}</p>
 
   function update(event) {
     setForm({ ...form, [event.target.name]: event.target.value })

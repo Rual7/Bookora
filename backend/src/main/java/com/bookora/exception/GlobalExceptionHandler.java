@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.security.core.AuthenticationException;
@@ -38,6 +39,13 @@ public class GlobalExceptionHandler {
 		ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed");
 		problem.setProperty("errors", errors);
 		return problem;
+	}
+
+	/** Two requests saving the same thing at once: the database keeps one, the other gets an answer instead of a 500. */
+	@ExceptionHandler(DataIntegrityViolationException.class)
+	ProblemDetail handleDuplicate(DataIntegrityViolationException ex) {
+		log.warn("Data rejected by a database constraint: {}", ex.getMostSpecificCause().getMessage());
+		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "This could not be saved. Refresh the page and try again.");
 	}
 
 	@ExceptionHandler(MaxUploadSizeExceededException.class)

@@ -8,6 +8,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.math.BigDecimal;
 import java.util.UUID;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -183,6 +184,31 @@ class CheckoutTest {
 		var book = product.getBook();
 		book.update(book.getTitle(), book.getDescription(), book.getPublisher(), book.getPublishedOn(),
 				book.getLanguageCode(), book.getPageCount(), book.isFeatured(), false);
+	}
+
+	@Test
+	void aNewPriceAppliesToTheCartAndNewOrdersButNotToOldOrders() throws Exception {
+		double oldPrice = ebook.getPrice().doubleValue();
+		addToCart(session, ebook, 1);
+		mvc.perform(post("/api/checkout").with(csrf()).session(session).contentType(MediaType.APPLICATION_JSON)
+				.content("{}"))
+				.andExpect(status().isCreated());
+
+		Product second = products.findAll().stream()
+				.filter(p -> p.getFormat() == ProductFormat.EPUB && !p.getId().equals(ebook.getId()))
+				.findFirst().orElseThrow();
+		double secondOldPrice = second.getPrice().doubleValue();
+		addToCart(session, second, 1);
+		second.update(second.getIsbn(), second.getPrice().add(BigDecimal.TEN), 0, true);
+
+		mvc.perform(get("/api/cart").session(session)).andExpect(jsonPath("$.total").value(secondOldPrice + 10));
+		// The page still shows the old total: the order is refused instead of charging something else.
+		mvc.perform(post("/api/checkout").with(csrf()).session(session).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"expectedTotal\":" + secondOldPrice + "}"))
+				.andExpect(status().isConflict());
+
+		mvc.perform(get("/api/orders").session(session))
+				.andExpect(jsonPath("$[?(@.total == " + oldPrice + ")]").exists());
 	}
 
 	@Test

@@ -27,7 +27,7 @@ public class OrderController {
 	@PostMapping("/api/checkout")
 	@ResponseStatus(HttpStatus.CREATED)
 	public OrderDto checkout(Authentication auth, @RequestBody CheckoutRequest request) {
-		return orderService.checkout(auth.getName(), request.addressId());
+		return orderService.checkout(auth.getName(), request.addressId(), request.expectedTotal());
 	}
 
 	@GetMapping("/api/orders")
