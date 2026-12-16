@@ -46,16 +46,16 @@ public class AdminOrderServiceImpl implements AdminOrderService {
 	@Transactional
 	public AdminOrderDto changeStatus(String orderNumber, OrderStatus next) {
 		CustomerOrder order = find(orderNumber);
-		boolean hasShipping = order.getShippingAddress() != null;
+		// An order with only e-books has no address and nothing to send, so it stays paid.
+		if (order.getShippingAddress() == null) {
+			throw refused(order, next);
+		}
 		switch (order.getStatus()) {
 			case PAID -> {
-				if (next == OrderStatus.SHIPPED && hasShipping) {
-					order.markShipped();
-				} else if (next == OrderStatus.DELIVERED && !hasShipping) {
-					order.markDelivered();
-				} else {
+				if (next != OrderStatus.SHIPPED) {
 					throw refused(order, next);
 				}
+				order.markShipped();
 			}
 			case SHIPPED -> {
 				if (next != OrderStatus.DELIVERED) {

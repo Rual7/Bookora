@@ -12,7 +12,7 @@ public interface AdminOrderService {
 
 	AdminOrderDto get(String orderNumber);
 
-	/** Moves a paid order forward: PAID to SHIPPED to DELIVERED. Other changes are refused. */
+	/** Moves a paid printed order forward: PAID to SHIPPED to DELIVERED. Other changes are refused. */
 	AdminOrderDto changeStatus(String orderNumber, OrderStatus next);
 
 }

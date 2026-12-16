@@ -70,14 +70,13 @@ class AdminManagementTest extends ApiTestBase {
 	}
 
 	@Test
-	void anEbookOnlyOrderGoesFromPaidStraightToDelivered() throws Exception {
+	void anEbookOnlyOrderStaysPaid() throws Exception {
 		MockHttpSession admin = adminSession();
 		String number = placeEbookOrder(registerAndLogin("Ana"));
 		orders.findByOrderNumber(number).orElseThrow().markPaid();
 
 		setStatus(admin, number, "SHIPPED", 409);
-		setStatus(admin, number, "DELIVERED", 200);
-		setStatus(admin, number, "SHIPPED", 409);
+		setStatus(admin, number, "DELIVERED", 409);
 	}
 
 	@Test

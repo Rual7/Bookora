@@ -68,13 +68,10 @@ export default function AdminOrderPage() {
   )
 }
 
-// Mirrors the server rule: printed orders ship first, e-book-only orders go straight to delivered.
+// Mirrors the server rule: only printed orders are shipped and delivered; e-book-only orders stay paid.
 function nextStep(order) {
-  if (order.status === 'PAID') {
-    return order.shippingAddress
-      ? { status: 'SHIPPED', label: 'admin.markShipped' }
-      : { status: 'DELIVERED', label: 'admin.markDelivered' }
-  }
+  if (!order.shippingAddress) return null
+  if (order.status === 'PAID') return { status: 'SHIPPED', label: 'admin.markShipped' }
   if (order.status === 'SHIPPED') return { status: 'DELIVERED', label: 'admin.markDelivered' }
   return null
 }
