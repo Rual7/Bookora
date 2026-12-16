@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
 import { Heart, Menu, Search, ShoppingCart, User, X } from 'lucide-react'
 import Logo from './Logo.jsx'
 import SearchBox from './SearchBox.jsx'
@@ -21,6 +21,7 @@ const NAV = [
 
 export default function Header() {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const { itemCount } = useCart()
   const { books: wishedBooks } = useWishlist()
   const { openPanel } = usePanel()
@@ -64,7 +65,7 @@ export default function Header() {
               <NavLink to="/orders" className="nav-link nav-account" onClick={() => setOpen(null)}>
                 {t('nav.account')}
               </NavLink>
-              <button type="button" className="nav-link nav-account" onClick={() => { setOpen(null); logout() }}>
+              <button type="button" className="nav-link nav-account" onClick={() => { setOpen(null); navigate('/'); logout() }}>
                 {t('nav.signOut')}
               </button>
             </>
