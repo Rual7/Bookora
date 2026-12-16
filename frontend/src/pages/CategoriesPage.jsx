@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import CategoryArt from '../components/CategoryArt.jsx'
+import HttpErrorPage from '../components/HttpErrorPage.jsx'
 import { t } from '../i18n/t.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { useFetch } from '../hooks/useFetch.js'
@@ -9,13 +10,14 @@ export default function CategoriesPage() {
   usePageMeta({ title: t('meta.categories'), description: t('meta.categoriesDescription') })
   const { data: categories, loading, error } = useFetch('/api/categories')
 
+  if (error) return <HttpErrorPage status={error.status} />
+
   return (
     <div className="container page">
       <h1>{t('nav.categories')}</h1>
       <p className="muted categories-intro">{t('categories.intro')}</p>
 
       {loading && <p className="muted">{t('common.loading')}</p>}
-      {error && <p className="muted">{t('categories.error')}</p>}
 
       {categories && (
         <ul className="category-grid">

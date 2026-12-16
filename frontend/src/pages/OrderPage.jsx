@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'reac
 import { Download, PackageX } from 'lucide-react'
 import AddressText from '../components/AddressText.jsx'
 import StatusPage from '../components/StatusPage.jsx'
+import HttpErrorPage from '../components/HttpErrorPage.jsx'
 import OrderStatus from '../components/OrderStatus.jsx'
 import OrderTable from '../components/OrderTable.jsx'
 import { t } from '../i18n/t.js'
@@ -49,10 +50,9 @@ export default function OrderPage() {
 
   if (loading) return <div className="container page"><p className="muted">{t('common.loading')}</p></div>
   if (error) {
-    const missing = error.status === 404
+    if (error.status !== 404) return <HttpErrorPage status={error.status} />
     return (
-      <StatusPage icon={PackageX} code={missing ? '404' : undefined} title={missing ? t('order.notFound') : t('common.wrong')}
-        text={missing ? t('order.notFoundText') : t('error.loadText')}>
+      <StatusPage icon={PackageX} code="404" title={t('order.notFound')} text={t('order.notFoundText')}>
         <Link to="/orders" className="btn">{t('order.backToOrders')}</Link>
       </StatusPage>
     )

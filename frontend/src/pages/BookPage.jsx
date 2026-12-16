@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { BookX, Star } from 'lucide-react'
 import Cover from '../components/Cover.jsx'
 import StatusPage from '../components/StatusPage.jsx'
+import HttpErrorPage from '../components/HttpErrorPage.jsx'
 import ReviewForm from '../components/ReviewForm.jsx'
 import WishlistButton from '../components/WishlistButton.jsx'
 import { useCart } from '../context/CartContext.jsx'
@@ -30,10 +31,9 @@ export default function BookPage() {
 
   if (loading) return <div className="container page muted">{t('common.loading')}</div>
   if (error) {
-    const missing = error.status === 404
+    if (error.status !== 404) return <HttpErrorPage status={error.status} />
     return (
-      <StatusPage icon={BookX} code={missing ? '404' : undefined} title={missing ? t('book.notFound') : t('common.wrong')}
-        text={missing ? t('book.notFoundText') : t('error.loadText')}>
+      <StatusPage icon={BookX} code="404" title={t('book.notFound')} text={t('book.notFoundText')}>
         <Link to="/books" className="btn">{t('book.backToAll')}</Link>
       </StatusPage>
     )

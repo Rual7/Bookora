@@ -29,7 +29,8 @@ Header always set Content-Security-Policy "default-src 'self'; img-src 'self' da
 
 # Single-page app routing: everything that is not a file or /api goes to index.html
 RewriteEngine On
-RewriteCond %{REQUEST_URI} !^/(api/|sitemap\.xml|robots\.txt)
+# A missing built file or picture is a real 404, not the application's start page
+RewriteCond %{REQUEST_URI} !^/(api/|assets/|images/|errors/|sitemap\.xml|robots\.txt)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^ /index.html [L]

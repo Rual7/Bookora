@@ -1,0 +1,11 @@
+/* Error pages served by Apache itself; they must work when the React application cannot load. */
+:root { --bg: #f8f5ef; --ink: #141e33; --muted: #5f6672; --accent: #c09253; --accent-ink: #141e33; --faint: #e4dccf; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e1523; --ink: #f3eee4; --muted: #a3abb9; --accent: #d4a663; --accent-ink: #0e1523; --faint: #26324a; }
+}
+body { display: grid; min-height: 100vh; margin: 0; place-items: center; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; text-align: center; }
+main { padding: 24px; }
+.code { margin: 0; color: var(--faint); font: 600 clamp(3.5rem, 12vw, 6rem) Georgia, serif; }
+h1 { margin: 8px 0; font-family: Georgia, serif; }
+p { color: var(--muted); }
+a { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }

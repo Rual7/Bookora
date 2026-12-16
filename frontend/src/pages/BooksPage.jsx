@@ -1,5 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import BookCard from '../components/BookCard.jsx'
+import HttpErrorPage from '../components/HttpErrorPage.jsx'
 import { t } from '../i18n/t.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 import { useFetch } from '../hooks/useFetch.js'
@@ -44,6 +45,8 @@ export default function BooksPage() {
     noindex: Boolean(query),
   })
 
+  if (error) return <HttpErrorPage status={error.status} />
+
   return (
     <div className="container page">
       <h1>{query ? t('books.resultsFor', { query }) : t('nav.books')}</h1>
@@ -68,9 +71,7 @@ export default function BooksPage() {
       </div>
 
       {loading && <p className="muted books-loading">{t('common.loading')}</p>}
-      {error && <p className="muted">{t('books.error')}</p>}
-
-      {!loading && !error && (
+      {!loading && (
         <>
           <p className="muted results-count" aria-live="polite">
             {total === 0 ? t('books.none') : t('books.count', { count: total })}

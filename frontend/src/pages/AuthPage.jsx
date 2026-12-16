@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Captcha from '../components/Captcha.jsx'
 import FormField from '../components/FormField.jsx'
 import { formErrors } from '../api/client.js'
@@ -19,6 +19,7 @@ export default function AuthPage({ mode }) {
   const isRegister = mode === 'register'
   const { user, login, register } = useAuth()
   const navigate = useNavigate()
+  const from = useLocation().state?.from ?? '/'
 
   const [form, setForm] = useState(EMPTY_FORM)
   const [error, setError] = useState('')
@@ -27,7 +28,7 @@ export default function AuthPage({ mode }) {
   const [captchaToken, setCaptchaToken] = useState('')
   const [captchaRound, setCaptchaRound] = useState(0)
 
-  if (user) return <Navigate to="/" replace />
+  if (user) return <Navigate to={from} replace />
 
   function update(event) {
     setForm({ ...form, [event.target.name]: event.target.value })
@@ -44,7 +45,7 @@ export default function AuthPage({ mode }) {
       } else {
         await login(form.email, form.password, captchaToken)
       }
-      navigate('/', { replace: true })
+      navigate(from, { replace: true })
     } catch (problem) {
       const { fields, message } = formErrors(problem)
       setFieldErrors(fields)
