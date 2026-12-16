@@ -11,10 +11,9 @@ FROM httpd:2.4
 COPY docker/apache/httpd.conf /usr/local/apache2/conf/httpd.conf
 COPY --from=build /app/dist /usr/local/apache2/htdocs/
 COPY docker/apache/.htaccess /usr/local/apache2/htdocs/.htaccess
-COPY docker/apache/errors /usr/local/apache2/htdocs/errors
-# the error pages use the shop's colors and fonts
-COPY frontend/src/styles/tokens.css /usr/local/apache2/htdocs/errors/tokens.css
-COPY --from=build /app/node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2 /usr/local/apache2/htdocs/errors/serif.woff2
-COPY --from=build /app/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2 /usr/local/apache2/htdocs/errors/sans.woff2
+# Apache's error pages are the application itself, told which status to show, so they look like every other page
+RUN cd /usr/local/apache2/htdocs && mkdir errors && for code in 401 403 404 413 500 502 503 504; do \
+      sed "s|<head>|<head><meta name=\"http-error\" content=\"$code\">|" index.html > errors/$code.html; \
+    done
 # Defaults for docker compose; a host such as Render sets its own PORT and BACKEND_HOST
 ENV PORT=80 BACKEND_HOST=backend:8080

@@ -1,10 +1,10 @@
 import { Link, useLocation } from 'react-router-dom'
-import { Compass, Hourglass, Lock, ServerCrash, ShieldAlert, Unplug } from 'lucide-react'
+import { Compass, FileWarning, Hourglass, Lock, ServerCrash, ShieldAlert, Unplug } from 'lucide-react'
 import StatusPage from './StatusPage.jsx'
 import { t } from '../i18n/t.js'
 import { usePageMeta } from '../hooks/usePageMeta.js'
 
-const ICONS = { 401: Lock, 403: ShieldAlert, 404: Compass, 429: Hourglass, 500: ServerCrash, 503: Unplug }
+const ICONS = { 401: Lock, 403: ShieldAlert, 404: Compass, 413: FileWarning, 429: Hourglass, 500: ServerCrash, 503: Unplug }
 
 // A request that got no answer at all (the server is off) has no status.
 function pageFor(status) {
