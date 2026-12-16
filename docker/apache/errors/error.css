@@ -1,11 +1,31 @@
-/* Error pages served by Apache itself; they must work when the React application cannot load. */
-:root { --bg: #f8f5ef; --ink: #141e33; --muted: #5f6672; --accent: #c09253; --accent-ink: #141e33; --faint: #e4dccf; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg: #0e1523; --ink: #f3eee4; --muted: #a3abb9; --accent: #d4a663; --accent-ink: #0e1523; --faint: #26324a; }
+/* Error pages served by Apache itself; they must work when the React application cannot load. The colors come from
+   the application's tokens.css and the fonts from its packages, both copied next to these pages when the image is built. */
+@font-face { font-family: "Source Serif 4 Variable"; src: url("/errors/serif.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Inter Variable"; src: url("/errors/sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+* { box-sizing: border-box; margin: 0; }
+body { display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; min-height: var(--header-h); padding: 8px var(--gutter); border-bottom: 1px solid var(--border); }
+.logo { display: flex; align-items: center; gap: 10px; font: 600 24px var(--font-serif); }
+.logo svg { width: 32px; height: 32px; }
+.logo-pages { fill: var(--logo-pages); }
+.logo-gold { fill: var(--accent); }
+nav { display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
+nav a:hover { color: var(--accent-text); }
+main { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 48px var(--gutter); text-align: center; }
+.cover { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 200px; aspect-ratio: 2 / 3; border-radius: var(--radius-sm); box-shadow: var(--shadow-card); background: #141e33; color: #f3eee4; }
+.code { font: 600 56px var(--font-serif); }
+.rule { width: 28%; height: 2px; background: #d4a663; }
+.brand { color: #d4a663; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+.copy { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+h1 { font: 600 clamp(2rem, 5vw, 3rem) / 1.15 var(--font-serif); }
+.copy p { max-width: 44ch; color: var(--ink-muted); }
+.btn { margin-top: 8px; padding: 12px 24px; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn:hover { background: var(--accent-hover); }
+footer { padding: 24px var(--gutter); border-top: 1px solid var(--border); color: var(--ink-muted); font-size: 14px; text-align: center; }
+@media (min-width: 768px) {
+  main { flex-direction: row; gap: 64px; text-align: left; }
+  .cover { width: 260px; }
+  .code { font-size: 72px; }
+  .copy { align-items: flex-start; }
 }
-body { display: grid; min-height: 100vh; margin: 0; place-items: center; background: var(--bg); color: var(--ink); font-family: system-ui, sans-serif; text-align: center; }
-main { padding: 24px; }
-.code { margin: 0; color: var(--faint); font: 600 clamp(3.5rem, 12vw, 6rem) Georgia, serif; }
-h1 { margin: 8px 0; font-family: Georgia, serif; }
-p { color: var(--muted); }
-a { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; }
