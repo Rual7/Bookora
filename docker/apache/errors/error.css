@@ -12,20 +12,14 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; min-hei
 .logo-gold { fill: var(--accent); }
 nav { display: flex; gap: 20px; font-size: 14px; font-weight: 500; }
 nav a:hover { color: var(--accent-text); }
-main { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 32px; padding: 48px var(--gutter); text-align: center; }
-.cover { display: flex; flex: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 200px; aspect-ratio: 2 / 3; border-radius: var(--radius-sm); box-shadow: var(--shadow-card); background: #141e33; color: #f3eee4; }
-.code { font: 600 56px var(--font-serif); }
-.rule { width: 28%; height: 2px; background: #d4a663; }
-.brand { color: #d4a663; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
-.copy { display: flex; flex-direction: column; align-items: center; gap: 16px; }
-h1 { font: 600 clamp(2rem, 5vw, 3rem) / 1.15 var(--font-serif); }
-.copy p { max-width: 44ch; color: var(--ink-muted); }
-.btn { margin-top: 8px; padding: 12px 24px; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+main { display: flex; flex: 1; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 72px var(--gutter); text-align: center; }
+.icon { display: grid; place-items: center; width: 88px; height: 88px; border-radius: var(--radius-pill); background: var(--surface-2); color: var(--accent-text); }
+.code { font: 600 clamp(3.5rem, 12vw, 6rem) / 1 var(--font-serif); color: var(--border); }
+h1 { font: 600 clamp(1.75rem, 4vw, 2.5rem) / 1.15 var(--font-serif); }
+.text { max-width: 44ch; color: var(--ink-muted); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
+.btn { padding: 12px 24px; border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font-weight: 600; }
 .btn:hover { background: var(--accent-hover); }
+.btn-outline { border-color: var(--border); background: transparent; color: var(--ink); }
+.btn-outline:hover { background: var(--surface-2); }
 footer { padding: 24px var(--gutter); border-top: 1px solid var(--border); color: var(--ink-muted); font-size: 14px; text-align: center; }
-@media (min-width: 768px) {
-  main { flex-direction: row; gap: 64px; text-align: left; }
-  .cover { width: 260px; }
-  .code { font-size: 72px; }
-  .copy { align-items: flex-start; }
-}
