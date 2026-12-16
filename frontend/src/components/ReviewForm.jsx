@@ -4,19 +4,19 @@ import FormField from './FormField.jsx'
 import StarInput from './StarInput.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { api, formErrors } from '../api/client.js'
-import { useFetch } from '../hooks/useFetch.js'
 import { t } from '../i18n/t.js'
 import './ReviewForm.css'
+
+const EMPTY_REVIEW = { rating: 0, title: '', comment: '' }
 
 /** Lets a signed-in visitor write a review. It is saved as pending until an administrator approves it. */
 export default function ReviewForm({ slug }) {
   const { user } = useAuth()
-  const [form, setForm] = useState({ rating: 0, title: '', comment: '' })
+  const [form, setForm] = useState(EMPTY_REVIEW)
   const [error, setError] = useState('')
   const [fieldErrors, setFieldErrors] = useState({})
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState(false)
-  const { data: own } = useFetch(user ? `/api/books/${encodeURIComponent(slug)}/reviews/mine` : null)
 
   if (user === undefined) return null
   if (user === null) {
@@ -26,8 +26,19 @@ export default function ReviewForm({ slug }) {
       </p>
     )
   }
-  if (sent) return <p className="form-ok" role="status">{t('review.thanks')}</p>
-  if (own?.reviewed) return <p className="muted">{t('review.already')}</p>
+  if (sent) {
+    return (
+      <p className="form-ok" role="status">
+        {t('review.thanks')}{' '}
+        <button type="button" className="text-link link-reset" onClick={writeAnother}>{t('review.another')}</button>
+      </p>
+    )
+  }
+
+  function writeAnother() {
+    setForm(EMPTY_REVIEW)
+    setSent(false)
+  }
 
   function update(event) {
     setForm({ ...form, [event.target.name]: event.target.value })

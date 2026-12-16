@@ -37,7 +37,7 @@ A **book** is one catalog entry with its title, description, authors, categories
 - Saved delivery addresses
 - Checkout with online payment and order history
 - E-book library: download purchased e-books, read PDFs in the browser
-- Rate and review books (moderated, with a "Verified purchase" mark)
+- Rate and review books, as often as you like (every review is moderated; "Verified purchase" mark)
 - Contact form
 - Light and dark theme, responsive layout, keyboard and screen-reader friendly
 - Own pages for errors (401, 403, 404, 429, 500, 503); Apache serves matching ones when the application cannot
@@ -106,7 +106,7 @@ Main design choices:
 - **Book and product are separate.** Shared data (authors, categories, description, reviews) lives on the book; price, stock and ISBN live on each format.
 - **Totals are not stored.** Order totals and average ratings are computed through views.
 - **Orders keep a snapshot** of titles, prices and the delivery address, so history stays correct when the catalog changes.
-- **Constraints protect the data:** valid ratings, non-negative prices and stock, no stock for e-books, one review per user and book, one successful payment per order.
+- **Constraints protect the data:** valid ratings, non-negative prices and stock, no stock for e-books, one successful payment per order.
 
 ## Main business rules
 

@@ -15,6 +15,4 @@ public interface ReviewRepository extends JpaRepository<Review, Long> {
 
 	Page<Review> findByStatusOrderByCreatedAtAsc(ReviewStatus status, Pageable pageable);
 
-	boolean existsByUserIdAndBookId(Long userId, Long bookId);
-
 }

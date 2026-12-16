@@ -70,7 +70,7 @@ below: `contact_message` (V4, V7) and `book_image` (V8).
 - Unique email, slug, SKU, ISBN, order number, Stripe session id, storage key and webhook event.
 - Ratings between 1 and 5; prices, stock and delivery cost never negative; page count above 0.
 - E-books (`PDF`, `EPUB`) always have a stock of 0, and a book has at most one product per format.
-- One review per customer and book, one cart per customer, one file per e-book product.
+- One cart per customer, one file per e-book product.
 - At most one successful payment per order (a partial unique index on `payment`).
 - Statuses, roles, formats and scan results are limited to known values with `CHECK` constraints.
 
@@ -84,5 +84,6 @@ below: `contact_message` (V4, V7) and `book_image` (V8).
 | V5      | The sequence for order numbers.                                                            |
 | V6      | Prices moved from RON to EUR.                                                              |
 | V8      | Several pictures per book.                                                                 |
+| V11     | A customer may review a book more than once.                                                |
 | V9      | Demo catalog: 36 more books, hardcover and PDF editions.                                    |
 | V10     | Demo customers, addresses, orders, payments, downloads, reviews, wishlists, carts, messages. |

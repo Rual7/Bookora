@@ -187,7 +187,7 @@ export default {
   'review.sending': 'Sending...',
   'review.thanks': 'Thank you! Your review will appear after an administrator approves it.',
   'review.signIn': 'Sign in to write a review',
-  'review.already': 'You have already reviewed this book. Thank you!',
+  'review.another': 'Write another review',
 
   'categories.intro': 'Pick a genre and see every book in it.',
 

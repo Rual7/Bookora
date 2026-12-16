@@ -84,15 +84,14 @@ class ReviewTest extends ApiTestBase {
 	}
 
 	@Test
-	void aReviewWaitsForApprovalAndOnlyOneIsAllowedPerBook() throws Exception {
+	void everyReviewWaitsForApprovalAndAReaderCanWriteSeveral() throws Exception {
 		MockHttpSession admin = adminSession();
 		MockHttpSession reader = registerAndLogin("Ana");
 		String slug = ebook().getBook().getSlug();
 
 		review(reader, slug, REVIEW, 201);
-		review(reader, slug, REVIEW, 409);
-		mvc.perform(get("/api/books/" + slug + "/reviews/mine").session(reader)).andExpect(jsonPath("$.reviewed").value(true));
-		mvc.perform(get("/api/books/" + slug + "/reviews/mine")).andExpect(jsonPath("$.reviewed").value(false));
+		// A second review of the same book is accepted and waits for approval as well.
+		review(reader, slug, REVIEW, 201);
 
 		mvc.perform(get("/api/books/" + slug)).andExpect(jsonPath("$.reviews.length()").value(0));
 		moderate(admin, pendingReviewIdOf(admin, slug), "APPROVED");
