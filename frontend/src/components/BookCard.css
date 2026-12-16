@@ -7,8 +7,11 @@
   gap: 4px;
 }
 
+/* z-index keeps the cover, and the heart on it, above the title's full-card link. Without it the lift on hover
+   traps the heart under that link and a click opens the book instead. */
 .book-card-cover {
   position: relative;
+  z-index: 1;
   width: 100%;
   margin-bottom: 10px;
   transition: transform 0.2s ease;
