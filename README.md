@@ -7,15 +7,16 @@ An online bookstore for **printed books** and **e-books**, built as a single-pag
 ## Contents
 
 1. [About](#about)
-2. [Features](#features)
-3. [Technology stack](#technology-stack)
-4. [Architecture](#architecture)
-5. [Database](#database)
-6. [Main business rules](#main-business-rules)
-7. [Security](#security)
-8. [Quality and delivery](#quality-and-delivery)
-9. [Project structure](#project-structure)
-10. [Running locally](#running-locally)
+2. [Screenshots](#screenshots)
+3. [Features](#features)
+4. [Technology stack](#technology-stack)
+5. [Architecture](#architecture)
+6. [Database](#database)
+7. [Main business rules](#main-business-rules)
+8. [Security](#security)
+9. [Quality and delivery](#quality-and-delivery)
+10. [Project structure](#project-structure)
+11. [Running locally](#running-locally)
 
 ## About
 
@@ -25,6 +26,29 @@ Bookora sells two kinds of products:
 - **E-books** (PDF, EPUB) with no stock, downloadable only by the customer who paid for them.
 
 A **book** is one catalog entry with its title, description, authors, categories, cover and reviews. Each book can be offered in several **formats**, and every format has its own price, stock and ISBN. Customers pay online with **Stripe Checkout**, and the payment is confirmed on the backend through a signed webhook.
+
+## Screenshots
+
+![Home page with the catalog categories](docs/screenshots/home.jpg)
+
+| Catalog with filters and sorting | Book page with formats and reviews |
+| --- | --- |
+| ![Catalog](docs/screenshots/catalog.jpg) | ![Book page](docs/screenshots/book.jpg) |
+| **Shopping cart** | **Checkout** |
+| ![Cart](docs/screenshots/cart.jpg) | ![Checkout](docs/screenshots/checkout.jpg) |
+| **Order history** | **E-book library** |
+| ![Orders](docs/screenshots/orders.jpg) | ![E-book library](docs/screenshots/library.jpg) |
+| **Administration: books** | **Administration: orders** |
+| ![Book administration](docs/screenshots/admin-books.jpg) | ![Order administration](docs/screenshots/admin-orders.jpg) |
+| **Administration: review moderation** | **Error page** |
+| ![Review moderation](docs/screenshots/admin-reviews.jpg) | ![Page not found](docs/screenshots/not-found.jpg) |
+
+On a phone:
+
+<p>
+  <img src="docs/screenshots/mobile-home.jpg" alt="Home page on a phone" width="260">
+  <img src="docs/screenshots/mobile-book.jpg" alt="Book page on a phone" width="260">
+</p>
 
 ## Features
 
@@ -40,7 +64,7 @@ A **book** is one catalog entry with its title, description, authors, categories
 - Rate and review books, as often as you like (every review is moderated; "Verified purchase" mark)
 - Contact form
 - Light and dark theme, responsive layout, keyboard and screen-reader friendly
-- Own pages for errors (401, 403, 404, 429, 500, 503); Apache serves matching ones when the application cannot
+- Own pages for errors (401, 403, 404, 413, 429, 500, 503), with the same header and footer, also when Apache refuses the request
 - A changed price applies to carts and new orders at once; placed orders keep the price they were made with
 
 **Administrator**
@@ -48,7 +72,7 @@ A **book** is one catalog entry with its title, description, authors, categories
 - Manage books, formats, authors, categories and up to eight pictures per book
 - Upload the e-book file of a digital format
 - Moderate reviews
-- View orders and move them to shipped and delivered
+- View orders and move printed orders to shipped and delivered
 - Read contact messages and turn customer accounts on or off
 
 **Interface**
@@ -75,7 +99,7 @@ A **book** is one catalog entry with its title, description, authors, categories
 
 ```
  Browser (React SPA)
-        |  HTTPS
+        |  HTTP(S)
         v
  Apache HTTP Server (.htaccess)
    |                     |
@@ -113,7 +137,7 @@ Main design choices:
 - Prices are always recalculated on the server; the browser is never trusted.
 - Stock for printed books is reserved when checkout starts and released if the payment session expires.
 - An order is marked as paid only after Stripe's signed webhook arrives, and each webhook event is processed once.
-- Orders move through `PENDING_PAYMENT`, `PAID`, `SHIPPED` and `DELIVERED` (or `CANCELLED`). Orders with only e-books need no delivery address.
+- Orders move through `PENDING_PAYMENT`, `PAID`, `SHIPPED` and `DELIVERED` (or `CANCELLED`). Orders with only e-books need no delivery address and stay `PAID`.
 - An e-book can be downloaded only by the user who owns a paid order for it, and only after the file passed its security check. Files are stored outside the public web root.
 - New reviews are visible only after an administrator approves them.
 - Books and formats are deactivated, never deleted, so past orders remain intact.
@@ -141,7 +165,7 @@ Main design choices:
 - **Git** with themed commits on `main`
 - **GitHub Actions** builds and tests the project on every push and pull request
 - **Logging** of user actions and security events to a rotating log file
-- **SEO**: page titles and descriptions, `robots.txt`, image alt text, Lighthouse SEO score of 90 or more
+- **SEO**: page titles and descriptions, `robots.txt`, sitemap and image alt text
 - **Hosting**: the whole stack runs from Docker Compose (`docker compose --profile full up -d --build`). It is not deployed online; a Render blueprint ([`render.yaml`](render.yaml), steps in [`docs/deploy-render.md`](docs/deploy-render.md)) is prepared for that
 
 ## Project structure
