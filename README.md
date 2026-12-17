@@ -165,7 +165,7 @@ Main design choices:
 - **Git** with themed commits on `main`
 - **GitHub Actions** builds and tests the project on every push and pull request
 - **Logging** of user actions and security events to a rotating log file
-- **SEO**: page titles and descriptions, `robots.txt`, sitemap and image alt text
+- **SEO**: page titles and descriptions, `robots.txt`, sitemap and image alt text; Lighthouse SEO score of 90 or more on the public pages
 - **Hosting**: the whole stack runs from Docker Compose (`docker compose --profile full up -d --build`). It is not deployed online; a Render blueprint ([`render.yaml`](render.yaml), steps in [`docs/deploy-render.md`](docs/deploy-render.md)) is prepared for that
 
 ## Project structure
