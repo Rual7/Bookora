@@ -115,7 +115,6 @@ export default {
   'notFound.home': 'Back to the home page',
   'error.crash': 'Please reload the page. If it keeps happening, try again in a few minutes.',
   'error.reload': 'Reload the page',
-  'error.loadText': 'We could not load this page right now. Please try again in a moment.',
 
   'format.PAPERBACK': 'Paperback',
   'format.HARDCOVER': 'Hardcover',
