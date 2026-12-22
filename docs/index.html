@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookora - Printed books and e-books</title>
+    <meta
+      name="description"
+      content="Bookora is an online bookstore for printed books and e-books. Discover classics, fantasy, science fiction and more."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F8F5EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1523" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="theme-init.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="logo" aria-label="Bookora home">
+          <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <path class="logo-pages" d="M0 27.4C25 33 42 47 47.5 63V100C32 88 14 80 0 72.6Z" />
+            <path class="logo-pages" d="M13.2 16.9C30 22 46 36 47.7 56V64C40 52 28 38 13.2 26.3Z" />
+            <path class="logo-gold" d="M51.6 90.9V55C53 38 70 24 86.6 18.4V62.9C72 68 58 78 51.6 90.9Z" />
+            <path class="logo-pages" d="M90.6 32.8L100 29V72.7C80 78 62 90 51.6 100C53 92 70 78 90.6 65.8Z" />
+            <path class="logo-gold" d="M50 0Q52 12 64 15Q52 18 50 30Q48 18 35.8 15Q48 12 50 0Z" />
+          </svg>
+          <span class="logo-word">Bookora</span>
+        </a>
+
+        <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+          <a class="nav-link is-active" href="#top">Home</a>
+          <a class="nav-link" href="#recommendations">Books</a>
+          <a class="nav-link" href="#ebooks">E-books</a>
+          <a class="nav-link" href="#categories">Categories</a>
+          <a class="nav-link" href="https://github.com/Rual7/Bookora">About</a>
+        </nav>
+
+        <a class="search-link" href="https://github.com/Rual7/Bookora">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
+          <span>Source code on GitHub</span>
+        </a>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn theme-toggle" aria-label="Switch to dark theme">
+            <svg class="theme-moon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg>
+            <svg class="theme-sun" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg>
+          </button>
+          <button type="button" class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">
+            <svg class="icon-open" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg>
+            <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <p class="hero-eyebrow">Books for every story of your life</p>
+            <h1 id="hero-title">
+              Discover new worlds,
+              <br />
+              on every page
+            </h1>
+            <p class="hero-lead">Printed books and e-books from every genre, for the readers of today and tomorrow.</p>
+            <a href="#recommendations" class="btn btn-block">
+              Explore the catalog
+              <svg class="btn-arrow" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <nav id="categories" class="container category-strip" aria-label="Browse by category">
+        <ul class="category-list">
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v16" /><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z" /></svg></span>
+              <span class="category-label">Fiction</span>
+            </a>
+          </li>
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /><path d="M20 2v4" /><path d="M22 4h-4" /><circle cx="4" cy="20" r="2" /></svg></span>
+              <span class="category-label">Fantasy</span>
+            </a>
+          </li>
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span>
+              <span class="category-label">Science Fiction</span>
+            </a>
+          </li>
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></svg></span>
+              <span class="category-label">Romance</span>
+            </a>
+          </li>
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 18v-7" /><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z" /><path d="M14 18v-7" /><path d="M18 18v-7" /><path d="M3 22h18" /><path d="M6 18v-7" /></svg></span>
+              <span class="category-label">Philosophy</span>
+            </a>
+          </li>
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /><path d="M5 21h14" /></svg></span>
+              <span class="category-label">Self-development</span>
+            </a>
+          </li>
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4" /><path d="M14 13.12c0 2.38 0 6.38-1 8.88" /><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02" /><path d="M2 12a10 10 0 0 1 18-6" /><path d="M2 16h.01" /><path d="M21.8 16c.2-2 .131-5.354 0-6" /><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2" /><path d="M8.65 22c.21-.66.45-1.32.57-2" /><path d="M9 6.8a6 6 0 0 1 9 5.2v2" /></svg></span>
+              <span class="category-label">Mystery &amp; Thriller</span>
+            </a>
+          </li>
+          <li>
+            <a href="#recommendations" class="category-item">
+              <span class="category-circle"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.086 18.412A2 2 0 0112.67 19H5v-7.672a2 2 0 01.586-1.414L11.75 3.75a6 6 0 118.49 8.49z" /><path d="M16 8 2 22" /><path d="M17.488 15H9" /></svg></span>
+              <span class="category-label">Classics</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <section id="recommendations" class="container section" aria-labelledby="featured-title">
+        <div class="section-head">
+          <h2 id="featured-title">Our recommendations</h2>
+          <a href="https://github.com/Rual7/Bookora" class="text-link">
+            View the project
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          </a>
+        </div>
+
+        <div class="carousel" role="region" aria-roledescription="carousel" aria-label="Featured books">
+          <button type="button" class="carousel-btn carousel-prev" aria-label="Previous books" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <ul class="carousel-track">
+          <li class="carousel-slide" aria-roledescription="slide" aria-label="1 of 5">
+            <article class="book-card">
+              <div class="book-card-cover">
+                <div class="cover cover-generated cover-v3" role="img" aria-label="Cover of Dracula">
+                  <span class="cover-rule" aria-hidden="true"></span>
+                  <span class="cover-title" aria-hidden="true">Dracula</span>
+                  <span class="cover-author" aria-hidden="true">Bram Stoker</span>
+                </div>
+              </div>
+              <h3 class="book-card-title">Dracula</h3>
+              <p class="book-card-author">Bram Stoker</p>
+              <p class="book-card-price">4.90 EUR</p>
+              <span class="pill pill-ok">In stock</span>
+            </article>
+          </li>
+          <li class="carousel-slide" aria-roledescription="slide" aria-label="2 of 5">
+            <article class="book-card">
+              <div class="book-card-cover">
+                <div class="cover cover-generated cover-v2" role="img" aria-label="Cover of Frankenstein">
+                  <span class="cover-rule" aria-hidden="true"></span>
+                  <span class="cover-title" aria-hidden="true">Frankenstein</span>
+                  <span class="cover-author" aria-hidden="true">Mary Shelley</span>
+                </div>
+              </div>
+              <h3 class="book-card-title">Frankenstein</h3>
+              <p class="book-card-author">Mary Shelley</p>
+              <p class="book-card-price">3.90 EUR</p>
+              <span class="pill pill-ok">In stock</span>
+            </article>
+          </li>
+          <li class="carousel-slide" aria-roledescription="slide" aria-label="3 of 5">
+            <article class="book-card">
+              <div class="book-card-cover">
+                <div class="cover cover-generated cover-v1" role="img" aria-label="Cover of Pride and Prejudice">
+                  <span class="cover-rule" aria-hidden="true"></span>
+                  <span class="cover-title" aria-hidden="true">Pride and Prejudice</span>
+                  <span class="cover-author" aria-hidden="true">Jane Austen</span>
+                </div>
+              </div>
+              <h3 class="book-card-title">Pride and Prejudice</h3>
+              <p class="book-card-author">Jane Austen</p>
+              <p class="book-card-price">2.90 EUR</p>
+              <span class="pill pill-ok">In stock</span>
+            </article>
+          </li>
+          <li class="carousel-slide" aria-roledescription="slide" aria-label="4 of 5">
+            <article class="book-card">
+              <div class="book-card-cover">
+                <div class="cover cover-generated cover-v2" role="img" aria-label="Cover of The Adventures of Sherlock Holmes">
+                  <span class="cover-rule" aria-hidden="true"></span>
+                  <span class="cover-title" aria-hidden="true">The Adventures of Sherlock Holmes</span>
+                  <span class="cover-author" aria-hidden="true">Arthur Conan Doyle</span>
+                </div>
+              </div>
+              <h3 class="book-card-title">The Adventures of Sherlock Holmes</h3>
+              <p class="book-card-author">Arthur Conan Doyle</p>
+              <p class="book-card-price">3.90 EUR</p>
+              <span class="pill pill-ok">In stock</span>
+            </article>
+          </li>
+          <li class="carousel-slide" aria-roledescription="slide" aria-label="5 of 5">
+            <article class="book-card">
+              <div class="book-card-cover">
+                <div class="cover cover-generated cover-v0" role="img" aria-label="Cover of The Art of War">
+                  <span class="cover-rule" aria-hidden="true"></span>
+                  <span class="cover-title" aria-hidden="true">The Art of War</span>
+                  <span class="cover-author" aria-hidden="true">Sun Tzu</span>
+                </div>
+              </div>
+              <h3 class="book-card-title">The Art of War</h3>
+              <p class="book-card-author">Sun Tzu</p>
+              <p class="book-card-price">1.90 EUR</p>
+              <span class="pill pill-ok">In stock</span>
+            </article>
+          </li>
+          </ul>
+          <button type="button" class="carousel-btn carousel-next" aria-label="Next books">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section id="ebooks" class="container section" aria-labelledby="ebook-title">
+        <div class="ebook-promo">
+          <div class="ebook-copy">
+            <p class="ebook-eyebrow">E-books</p>
+            <h2 id="ebook-title">Unlimited reading</h2>
+            <p class="ebook-text">Take your favorite stories wherever you go.</p>
+            <a href="https://github.com/Rual7/Bookora" class="ebook-btn">Discover e-books</a>
+          </div>
+          <img class="ebook-image" src="images/Bookora-PromoIMG.webp" alt="" width="1600" height="333" loading="lazy" />
+        </div>
+      </section>
+
+      <section class="container section" aria-label="Why shop with Bookora">
+        <ul class="trust-list">
+        <li class="trust-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" /><path d="M15 18H9" /><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" /><circle cx="17" cy="18" r="2" /><circle cx="7" cy="18" r="2" /></svg>
+          <div>
+            <p class="trust-title">Fast delivery</p>
+            <p class="trust-text">Printed books in 1-3 business days</p>
+          </div>
+        </li>
+        <li class="trust-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /><path d="M6 14h2" /></svg>
+          <div>
+            <p class="trust-title">Secure payments</p>
+            <p class="trust-text">Card payments powered by Stripe</p>
+          </div>
+        </li>
+        <li class="trust-item">
+          <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><path d="m7 10 5 5 5-5" /></svg>
+          <div>
+            <p class="trust-title">Instant e-books</p>
+            <p class="trust-text">Download right after payment</p>
+          </div>
+        </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <a href="#top" class="logo" aria-label="Bookora home">
+          <svg class="logo-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+            <path class="logo-pages" d="M0 27.4C25 33 42 47 47.5 63V100C32 88 14 80 0 72.6Z" />
+            <path class="logo-pages" d="M13.2 16.9C30 22 46 36 47.7 56V64C40 52 28 38 13.2 26.3Z" />
+            <path class="logo-gold" d="M51.6 90.9V55C53 38 70 24 86.6 18.4V62.9C72 68 58 78 51.6 90.9Z" />
+            <path class="logo-pages" d="M90.6 32.8L100 29V72.7C80 78 62 90 51.6 100C53 92 70 78 90.6 65.8Z" />
+            <path class="logo-gold" d="M50 0Q52 12 64 15Q52 18 50 30Q48 18 35.8 15Q48 12 50 0Z" />
+          </svg>
+          <span class="logo-word">Bookora</span>
+        </a>
+          <p class="muted">Printed books and e-books for every reader.</p>
+        </div>
+
+        <nav class="footer-col" aria-label="Shop">
+          <h2>Shop</h2>
+          <a href="#recommendations">All books</a>
+          <a href="#ebooks">E-books</a>
+          <a href="#categories">Categories</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Project">
+          <h2>Project</h2>
+          <a href="https://github.com/Rual7/Bookora">Source code</a>
+          <a href="https://github.com/Rual7/Bookora/blob/main/README.md">README</a>
+          <a href="https://github.com/Rual7/Bookora/actions">CI runs</a>
+        </nav>
+
+        <nav class="footer-col" aria-label="Company">
+          <h2>Company</h2>
+          <a href="https://github.com/Rual7/Bookora">About and contact</a>
+        </nav>
+      </div>
+
+      <div class="container footer-bottom">
+        <p class="muted">&copy; 2026 Bookora</p>
+      </div>
+    </footer>
+
+    <script src="site.js" type="module"></script>
+  </body>
+</html>
